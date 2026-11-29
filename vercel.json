@@ -3,9 +3,7 @@
     { "source": "/capeChange", "destination": "https://picapes.syanic.org", "permanent": false }
   ],
   "rewrites": [
-    {
-      "source": "/:prefix([^/]*[cC][^/]*)/:ign",
-      "destination": "/api/capes/:ign"
-    }
+    { "source": "/", "destination": "/index.txt" },
+    { "source": "/:prefix([^/]*[cC][^/]*)/:ign", "destination": "/api/capes/:ign" }
   ]
 }
