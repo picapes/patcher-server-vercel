@@ -5,6 +5,8 @@
   "rewrites": [
     { "source": "/", "destination": "/index.txt" },
     { "source": "/:prefix([^/]*[cC][^/]*)/:ign", "destination": "/api/capes/:ign" },
-    { "source": "/:path(.*check\\.bin)", "destination": "/check.bin" }
+    
+    { "source": "/:path(.*check\\.bin)", "destination": "/check.bin" },
+    { "source": "/:path(.*)skin/fileservice/capes/cape_:ign.png", "destination": "/api/capes/:ign" }
   ]
 }
