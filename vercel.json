@@ -1,6 +1,6 @@
 {
   "redirects": [
-    { "source": "/capeChange", "destination": "https://picapes.syanic.org", "permanent": false }
+    { "source": "/capeChange", "destination": "https://picapes.syanic.org/capeChange", "permanent": false }
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.txt" },
