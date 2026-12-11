@@ -1,10 +1,10 @@
 // copyright: xsyanic - all rights reserved
 
 export default async function handler(req, res) {
-    const { texture_base64 } = req.query;
+    const { textureurl_base64 } = req.query;
 
     try {
-        const textureUrl = Buffer.from(texture_base64, "base64url").toString("utf8");
+        const textureUrl = Buffer.from(textureurl_base64, "base64url").toString("utf8");
         const response = await fetch(textureUrl);
 
         if (!response.ok) {
