@@ -11,7 +11,7 @@ async function convertLabyModCape(image) {
         metadata.width % 22 !== 0 ||
         metadata.height !== (metadata.width / 22) * 17
     ) {
-        throw new Error("Invalid LabyMod cape dimensions");
+        return null;
     }
 
     const scale = metadata.width / 22;

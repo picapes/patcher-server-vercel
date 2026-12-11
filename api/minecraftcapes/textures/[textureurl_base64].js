@@ -21,10 +21,9 @@ export default async function handler(req, res) {
 
         let image = Buffer.from(await response.arrayBuffer());
 
-        const pathname = new URL(textureUrl).pathname;
-        const CONVERTIBLE_PATHNAMES = ["/labymod/", "/nightdesign/"];
-        if (CONVERTIBLE_PATHNAMES.some((path) => pathname.includes(path))) {
-            image = await convertLabyModCape(image);
+        const convertedImage = await convertLabyModCape(image);
+        if (convertedImage) {
+            image = convertedImage;
             contentType = "image/png";
         }
 
