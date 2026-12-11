@@ -1,18 +1,10 @@
 
 // copyright: xsyanic - all rights reserved
 
-import { createHash, randomBytes } from "node:crypto";
+import { createHash } from "node:crypto";
 
 const IGN_REGEX = /^[A-Za-z0-9_]{3,16}$/;
 const UUID_REGEX = /^[0-9a-f]{32}$/i;
-
-function generateJunk() {
-  const prefix = "picapes";
-  return prefix + createHash("sha256")
-    .update(randomBytes(32))
-    .digest("hex")
-    .slice(0, 64 - prefix.length);
-}
 
 export default async function handler(req, res) {
   const raw = req.query.ign;
@@ -54,14 +46,20 @@ export default async function handler(req, res) {
       return res.status(204).end();
     }
 
+    const imageResponse = await fetch(data.textureURL);
+    if (!imageResponse.ok || !(imageResponse.headers.get("content-type") || "").startsWith("image/")) {
+      return res.status(204).end();
+    }
+    const image = Buffer.from(await imageResponse.arrayBuffer());
+    const imageHash = createHash("sha256").update(image).digest("hex");
+
     const origin = `${req.headers["x-forwarded-proto"] || "https"}://${req.headers.host}`;
     const texture = Buffer.from(data.textureURL, "utf8").toString("base64url"); 
-    const junk = generateJunk();
 
     return res.status(200).json({
       capeGlint: false,
       upsideDown: "false",
-      cape_url: `${origin}/mcct/${texture}/${junk}`,
+      cape_url: `${origin}/mcct/${texture}/${imageHash}`,
       ear_url: null,
       animatedCape: data.animatedCape
     });
