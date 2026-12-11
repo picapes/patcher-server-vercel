@@ -1,5 +1,7 @@
 // copyright: xsyanic - all rights reserved
 
+import convertLabyModCape from "../../../libs/addElytraToLaby.js";
+
 export default async function handler(req, res) {
     const { textureurl_base64 } = req.query;
 
@@ -11,13 +13,20 @@ export default async function handler(req, res) {
             return res.status(response.status).send("Texture not found");
         }
 
-        const contentType = response.headers.get("content-type") || "image/png";
+        let contentType = response.headers.get("content-type") || "image/png";
 
         if (!contentType.startsWith("image/")) {
             return res.status(400).send("Invalid image");
         }
 
-        const image = Buffer.from(await response.arrayBuffer());
+        let image = Buffer.from(await response.arrayBuffer());
+
+        const pathname = new URL(textureUrl).pathname;
+        const CONVERTIBLE_PATHNAMES = ["/labymod/", "/nightdesign/"];
+        if (CONVERTIBLE_PATHNAMES.some((path) => pathname.includes(path))) {
+            image = await convertLabyModCape(image);
+            contentType = "image/png";
+        }
 
         res.setHeader("Content-Type", contentType);
         res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=86400, stale-while-revalidate=3600");

@@ -1,3 +1,5 @@
+// all resuable mojang functions go here
+
 const IGN_REGEX = /^[A-Za-z0-9_]{3,16}$/;
 const UUID_REGEX = /^[0-9a-f]{32}$/i;
 
