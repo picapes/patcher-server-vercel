@@ -1,5 +1,4 @@
 // copyright: xsyanic - all rights reserved
-// GET /capes/<ign>
 
 const IGN_REGEX = /^[A-Za-z0-9_]{3,16}$/;
 const UPSTREAM = "http://capeserver.picapes.syanic.org/capes/";

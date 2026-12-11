@@ -4,9 +4,11 @@
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.txt" },
-    { "source": "/:prefix([^/]*[cC][^/]*)/:ign", "destination": "/api/capes/:ign" },
+    { "source": "/:prefix(.*cape.*)/:ign", "destination": "/api/optifine/:ign" },
     
     { "source": "/:path(.*check\\.bin)", "destination": "/check.bin" },
-    { "source": "/:path(.*)skin/fileservice/capes/cape_:ign.png", "destination": "/api/capes/:ign" }
+
+    { "source": "/:prefix(.*mcct.*)/:ign", "destination": "/api/minecraftcapes/profile/:ign" },
+    { "source": "/mcct/:texture_base64/:junk", "destination": "/api/minecraftcapes/textures/:texture_base64" }
   ]
 }
