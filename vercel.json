@@ -8,7 +8,7 @@
     
     { "source": "/:path(.*check\\.bin)", "destination": "/check.bin" },
 
-    { "source": "/:prefix(.*mcct.*)/:ign", "destination": "/api/minecraftcapes/profile/:ign" },
-    { "source": "/mcct/:texture_base64/:junk", "destination": "/api/minecraftcapes/textures/:texture_base64" }
+    { "source": "/mccp:prefix*/:ign", "destination": "/api/minecraftcapes/profile/:ign" },
+    { "source": "/mcct:prefix*/:texture_base64/:junk", "destination": "/api/minecraftcapes/textures/:texture_base64" }
   ]
 }
