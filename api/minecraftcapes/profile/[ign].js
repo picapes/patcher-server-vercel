@@ -20,6 +20,12 @@ export default async function handler(req, res) {
 
   try {
     const response = await fetch(UPSTREAM + encodeURIComponent(ign));
+    if (response.status === 404) {
+      const fallback = await fetch(`https://api.minecraftcapes.net/profile/${encodeURIComponent(raw)}`);
+      const contentType = fallback.headers.get("content-type");
+      if (contentType) res.setHeader("Content-Type", contentType);
+      return res.status(fallback.status).send(Buffer.from(await fallback.arrayBuffer()));
+    }
     if (!response.ok) return res.status(204).end();
     const data = await response.json();
 
