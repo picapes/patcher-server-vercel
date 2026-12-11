@@ -1,10 +1,11 @@
 // copyright: xsyanic - all rights reserved
 
-const IGN_REGEX = /^[A-Za-z0-9_]{3,16}$/;
+import { resolveIgn } from "../../libs/mojang.js";
+
 const UPSTREAM = "http://capeserver.picapes.syanic.org/capes/";
 const CACHE_TIME_SEC = 10 * 60; // 10 minutes
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
     return res.status(405).end();
@@ -16,11 +17,11 @@ module.exports = async (req, res) => {
   }
 
   // ignore extensions (e.g. "Notch.png" -> "Notch")
-  const ign = raw.split(".")[0];
-
-  // 1. validate Minecraft IGN
-  if (!IGN_REGEX.test(ign)) {
-    return res.status(400).end();
+  let ign;
+  try {
+    ign = await resolveIgn(raw.split(".")[0]);
+  } catch (error) {
+    return res.status(error.status || 502).end();
   }
 
   try {
@@ -49,4 +50,4 @@ module.exports = async (req, res) => {
   } catch (err) {
     return res.status(502).end();
   }
-};
+}
