@@ -7,10 +7,12 @@ const ALLOWED_DOMAINS = ["syanic.org", "minecraftcapes.net", "wsrv.nl"];
 function isAllowedTextureUrl(value) {
     try {
         const url = new URL(value);
+        const hostname = url.hostname.split(".");
         return (url.protocol === "http:" || url.protocol === "https:")
-            && ALLOWED_DOMAINS.some(
-                (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`)
-            );
+            && ALLOWED_DOMAINS.some((domain) => {
+                const domainLabels = domain.split(".");
+                return hostname.slice(-domainLabels.length).join(".") === domain;
+            });
     } catch {
         return false;
     }
