@@ -3,10 +3,22 @@
 
 import { createHash } from "node:crypto";
 import { resolveIgn } from "../../../libs/mojang.js";
-import { isAllowedUrl, fetchAllowedUrl } from "../../../libs/allowedDomains.js";
 
 const UPSTREAM = "https://capeserver.picapes.syanic.org/profile/";
 const CACHE_TIME_SEC = 10 * 60; // 10 minutes
+const ALLOWED_DOMAINS = ["syanic.org", "minecraftcapes.net", "wsrv.nl"];
+
+function isAllowedTextureUrl(value) {
+  try {
+    const url = new URL(value);
+    return (url.protocol === "http:" || url.protocol === "https:")
+      && ALLOWED_DOMAINS.some(
+        (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`)
+      );
+  } catch {
+    return false;
+  }
+}
 
 export default async function handler(req, res) {
   const raw = req.query.ign;
@@ -33,11 +45,11 @@ export default async function handler(req, res) {
     if ( typeof data.textureURL !== "string" || !data.textureURL || typeof data.animatedCape !== "boolean" ) {
       return res.status(204).end();
     }
-    if (!isAllowedUrl(data.textureURL)) {
+    if (!isAllowedTextureUrl(data.textureURL)) {
       return res.status(204).end();
     }
 
-    const imageResponse = await fetchAllowedUrl(data.textureURL);
+    const imageResponse = await fetch(data.textureURL, { redirect: "error" });
     if (!imageResponse.ok || !(imageResponse.headers.get("content-type") || "").startsWith("image/")) {
       return res.status(204).end();
     }
