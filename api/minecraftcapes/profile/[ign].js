@@ -3,6 +3,7 @@
 
 import { createHash } from "node:crypto";
 import { resolveIgn } from "../../../libs/mojang.js";
+import { isAllowedUrl, fetchAllowedUrl } from "../../../libs/allowedDomains.js";
 
 const UPSTREAM = "https://capeserver.picapes.syanic.org/profile/";
 const CACHE_TIME_SEC = 10 * 60; // 10 minutes
@@ -32,8 +33,11 @@ export default async function handler(req, res) {
     if ( typeof data.textureURL !== "string" || !data.textureURL || typeof data.animatedCape !== "boolean" ) {
       return res.status(204).end();
     }
+    if (!isAllowedUrl(data.textureURL)) {
+      return res.status(204).end();
+    }
 
-    const imageResponse = await fetch(data.textureURL);
+    const imageResponse = await fetchAllowedUrl(data.textureURL);
     if (!imageResponse.ok || !(imageResponse.headers.get("content-type") || "").startsWith("image/")) {
       return res.status(204).end();
     }

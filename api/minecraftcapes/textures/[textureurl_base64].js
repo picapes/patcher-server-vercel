@@ -1,13 +1,14 @@
 // copyright: xsyanic - all rights reserved
 
 import convertLabyModCape from "../../../libs/addElytraToLaby.js";
+import { fetchAllowedUrl } from "../../../libs/allowedDomains.js";
 
 export default async function handler(req, res) {
     const { textureurl_base64 } = req.query;
 
     try {
         const textureUrl = Buffer.from(textureurl_base64, "base64url").toString("utf8");
-        const response = await fetch(textureUrl);
+        const response = await fetchAllowedUrl(textureUrl);
 
         if (!response.ok) {
             return res.status(response.status).send("Texture not found");
