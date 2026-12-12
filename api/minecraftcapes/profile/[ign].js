@@ -32,13 +32,7 @@ export default async function handler(req, res) {
     if ( typeof data.textureURL !== "string" || !data.textureURL || typeof data.animatedCape !== "boolean" ) {
       return res.status(204).end();
     }
-
-    const imageResponse = await fetch(data.textureURL);
-    if (!imageResponse.ok || !(imageResponse.headers.get("content-type") || "").startsWith("image/")) {
-      return res.status(204).end();
-    }
-    const image = Buffer.from(await imageResponse.arrayBuffer());
-    const imageHash = createHash("sha256").update(image).digest("hex");
+    const textureHash = createHash("sha256").update(data.textureURL).digest("hex");
 
     const origin = `${req.headers["x-forwarded-proto"] || "https"}://${req.headers.host}`;
     const texture = Buffer.from(data.textureURL, "utf8").toString("base64url"); 
@@ -47,7 +41,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       capeGlint: false,
       upsideDown: "false",
-      cape_url: `${origin}/mcct/${texture}/${imageHash}`,
+      cape_url: `${origin}/mcct/${texture}/${textureHash}`,
       ear_url: null,
       animatedCape: data.animatedCape
     });

@@ -2,12 +2,33 @@
 
 import convertLabyModCape from "../../../libs/addElytraToLaby.js";
 
+const ALLOWED_DOMAINS = ["syanic.org", "minecraftcapes.net", "wsrv.nl"];
+
+function isAllowedDomain(value) {
+    try {
+        const url = new URL(value);
+        if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+
+        const host = url.hostname;
+        for (const domain of ALLOWED_DOMAINS) {
+            if (host === domain || host.endsWith("." + domain)) return true;
+        }
+
+        return false;
+    } catch {
+        return false;
+    }
+}
+
 export default async function handler(req, res) {
     const { textureurl_base64 } = req.query;
 
     try {
         const textureUrl = Buffer.from(textureurl_base64, "base64url").toString("utf8");
-        const response = await fetch(textureUrl);
+        if (!isAllowedDomain(textureUrl)) {
+            return res.status(400).end();
+        }
+        const response = await fetch(textureUrl, { redirect: "error" });
 
         if (!response.ok) {
             return res.status(response.status).send("Texture not found");
