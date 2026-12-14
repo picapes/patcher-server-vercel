@@ -42,8 +42,6 @@ export default async function handler(req, res) {
 
         let image = Buffer.from(await response.arrayBuffer());
 
-        // hash will be inaccurate after this step, but who fucking cares?
-        // even the mod dosent checks it lol
         const convertedImage = await convertLabyModCape(image);
         if (convertedImage) {
             image = convertedImage;
