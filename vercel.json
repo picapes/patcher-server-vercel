@@ -4,9 +4,10 @@
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.txt" },
-    { "source": "/:prefix(.*cape.*)/:ign", "destination": "/api/optifine/:ign" },
     
     { "source": "/:path(.*check\\.bin)", "destination": "/check.bin" },
+
+    { "source": "/cape:prefix*/:ign", "destination": "/api/optifine/:ign" },
 
     { "source": "/mccp:prefix*/:ign", "destination": "/api/minecraftcapes/profile/:ign" },
     { "source": "/mcct:prefix*/:textureurl_base64/:hash", "destination": "/api/minecraftcapes/textures/:textureurl_base64" }
