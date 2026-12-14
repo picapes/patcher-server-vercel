@@ -2,7 +2,7 @@
 
 import convertLabyModCape from "../../../libs/addElytraToLaby.js";
 
-const ALLOWED_DOMAINS = ["syanic.org", "minecraftcapes.net", "wsrv.nl"];
+const ALLOWED_DOMAINS = ["syanic.org", "wsrv.nl"];
 
 function isAllowedDomain(value) {
     try {
